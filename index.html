@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Balloon Burst Optimizer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div class="app">
+      <header class="header glass">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Balloon Burst Optimizer</h1>
+            <p>Greedy Algorithm Visualizer</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="badge level-badge">Level <span id="levelLabel">1</span></div>
+          <div class="badge score-badge">
+            <span class="badge-label">Score</span>
+            <span id="scoreLabel">0</span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Game mode">
+            <button class="seg-btn active" data-mode="play" role="tab">Play</button>
+            <button class="seg-btn" data-mode="ai" role="tab">AI</button>
+            <button class="seg-btn" data-mode="compare" role="tab">Compare</button>
+          </div>
+          <button class="icon-btn" id="helpBtn" title="How to play" aria-label="How to play">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.1 9a3 3 0 1 1 5.8 1c0 2-3 2-3 4"></path>
+              <line x1="12" y1="17" x2="12" y2="17.01"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="field-wrap glass" id="fieldWrap">
+          <div class="field-toolbar">
+            <div class="mode-hint" id="modeHint">Hover to aim. Click to shoot an arrow.</div>
+            <div class="field-actions">
+              <button class="btn ghost" id="aiRunBtn" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Run AI
+              </button>
+              <button class="btn ghost" id="restartBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><polyline points="3 4 3 10 9 10"></polyline></svg>
+                Restart
+              </button>
+              <button class="btn primary" id="nextLevelBtn" disabled>
+                Next Level
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="boards" id="boards">
+            <!-- One or two boards injected by JS -->
+          </div>
+        </section>
+
+        <section class="hud glass">
+          <div class="stat">
+            <span class="stat-label">Arrows Used</span>
+            <span class="stat-value" id="arrowsUsed">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-value" id="remaining">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Optimal</span>
+            <span class="stat-value accent" id="optimal">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Efficiency</span>
+            <span class="stat-value" id="efficiency">—</span>
+          </div>
+          <div class="stat compare-only" hidden>
+            <span class="stat-label">AI Arrows</span>
+            <span class="stat-value" id="aiArrows">0</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Level complete overlay -->
+    <div class="overlay" id="levelOverlay" hidden>
+      <div class="overlay-card glass">
+        <h2 id="overlayTitle">Level Complete</h2>
+        <p id="overlaySubtitle">Perfect Strategy</p>
+        <div class="stars" id="stars">
+          <span class="star"></span>
+          <span class="star"></span>
+          <span class="star"></span>
+        </div>
+        <div class="overlay-stats">
+          <div><span>Your Arrows</span><strong id="oUser">0</strong></div>
+          <div><span>Optimal</span><strong id="oOpt">0</strong></div>
+          <div><span>Efficiency</span><strong id="oEff">100%</strong></div>
+        </div>
+        <div class="overlay-actions">
+          <button class="btn ghost" id="overlayReplay">Replay Level</button>
+          <button class="btn primary" id="overlayNext">Next Level</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to play -->
+    <div class="overlay" id="helpOverlay" hidden>
+      <div class="overlay-card glass small">
+        <h2>How to Play</h2>
+        <ol class="help-list">
+          <li>Each balloon is an interval <code>[start, end]</code>.</li>
+          <li>An arrow at <code>x</code> bursts every balloon where <code>start ≤ x ≤ end</code>.</li>
+          <li>Burst them all using as few arrows as possible.</li>
+        </ol>
+        <p class="help-tip">The greedy optimum: sort by <code>end</code>, shoot at the smallest end, skip every balloon it covers, repeat.</p>
+        <div class="overlay-actions end">
+          <button class="btn primary" id="helpClose">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
